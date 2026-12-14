@@ -1,2 +1,9 @@
 node_modules/
 .env
+# Private database backups
+student_management_backup.sql
+student_management_backup_utf8.sql
+
+# Environment secrets
+.env
+backend/.env

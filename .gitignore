@@ -5,3 +5,9 @@ node_modules/
 dist/
 build/
 .DS_Store
+# Private database backups
+student_management_backup.sql
+student_management_backup_utf8.sql
+
+# Environment secrets
+.env

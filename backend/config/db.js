@@ -1,5 +1,7 @@
 
 const mysql = require("mysql2");
+const fs = require("fs");
+const path = require("path");
 require("dotenv").config();
 
 const db = mysql.createConnection({
@@ -7,7 +9,13 @@ const db = mysql.createConnection({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    port: process.env.DB_PORT
+    port: Number(process.env.DB_PORT),
+    ssl: {
+        ca: fs.readFileSync(
+            path.join(__dirname, "tidb-ca.pem"),
+            "utf8"
+        )
+    }
 });
 
 db.connect((err) => {
@@ -16,7 +24,7 @@ db.connect((err) => {
         return;
     }
 
-    console.log("MySQL Database Connected Successfully!");
+    console.log("TiDB Cloud Database Connected Successfully!");
 });
 
 module.exports = db;
