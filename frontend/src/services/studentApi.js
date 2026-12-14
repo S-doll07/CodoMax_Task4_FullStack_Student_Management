@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/students";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/students`;
 
 // Get all students
 export const getStudents = async () => {
@@ -11,11 +11,11 @@ export const getStudents = async () => {
     }
 
     return result.data.map((student) => ({
-    ...student,
-    studentId: student.student_code,
-    year: student.academic_year,
-    createdAt: student.created_at
-}));
+        ...student,
+        studentId: student.student_code,
+        year: student.academic_year,
+        createdAt: student.created_at
+    }));
 };
 
 // Add a student
